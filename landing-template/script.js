@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTermsToggle();
   initScrollEffects();
   initPopup();
+  initPolicyModals();
 });
 
 /* ──────────────────────────────────────────
@@ -24,7 +25,7 @@ function applyConfig() {
   const telHref = 'tel:' + phone.replace(/-/g, '');
 
   // 페이지 타이틀
-  document.title = C.propertyName + ' — 분양안내';
+  document.title = C.propertyName + ' 분양 홍보·상담 안내 | 독립 분양상담사 운영';
 
   // 네비 로고
   el('navLogo').textContent = C.propertyName;
@@ -98,17 +99,9 @@ function applyConfig() {
   });
 
   // 푸터
+  // (운영 주체·연락처·저작권 표기는 index.html 에 고정 텍스트로 표시)
   const f = C.footer || {};
-  el('footerLogoName').textContent    = C.propertyName;
-  el('footerInfo').textContent        = '대표번호: ' + phone;
-  el('footerDisclaimer').textContent  = f.disclaimer || '';
-
-  const bizLines = [f.builder, f.contact].filter(Boolean);
-  const bizEl = el('footerBiz');
-  if (bizEl) bizEl.textContent = bizLines.join('  |  ');
-
-  if (f.privacyUrl) setHref('footerPrivacyLink', f.privacyUrl);
-  if (f.copyright) setText('footerCopy', f.copyright);
+  setText('footerDisclaimer', f.disclaimer || '');
 }
 
 function buildNavMenu() {
@@ -273,15 +266,11 @@ function renderGallery(tabId, label) {
       grid.appendChild(item);
     });
   } else {
-    // 실제 이미지 없을 때 플레이스홀더 6개
-    for (let i = 1; i <= 6; i++) {
-      const item = document.createElement('div');
-      item.className = 'gallery-item';
-      item.setAttribute('role', 'img');
-      item.setAttribute('aria-label', `${label} ${i}`);
-      item.innerHTML = `<div class="img-placeholder">${label} ${i}</div>`;
-      grid.appendChild(item);
-    }
+    // 등록된 이미지가 없을 때 안내 문구
+    const item = document.createElement('div');
+    item.className = 'gallery-item';
+    item.innerHTML = `<div class="img-placeholder">${label} 이미지는 상담 시 안내해 드립니다.</div>`;
+    grid.appendChild(item);
   }
 }
 
@@ -322,7 +311,7 @@ function initFloorplan() {
 
     const mainImgHtml = mainSrc
       ? `<img class="fp-main-img" src="${mainSrc}" alt="${tab.label} 평면도" loading="lazy">`
-      : `평면도 이미지<br>${tab.label}`;
+      : `${tab.label} 평면도는 상담 시 안내해 드립니다.`;
 
     const statusHtml = tab.status
       ? `<span class="fp-status">${tab.status}</span>`
@@ -784,6 +773,40 @@ function initPopup() {
   overlay.classList.remove('hidden');
   overlay.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
+}
+
+/* ──────────────────────────────────────────
+   개인정보처리방침 / 이용약관 모달
+────────────────────────────────────────── */
+function initPolicyModals() {
+  let lastTrigger = null;
+
+  function openModal(id, trigger) {
+    const m = document.getElementById(id);
+    if (!m) return;
+    lastTrigger = trigger || null;
+    m.removeAttribute('hidden');
+    document.body.style.overflow = 'hidden';
+    const closeBtn = m.querySelector('[data-modal-close]');
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeModals() {
+    let closed = false;
+    qsa('.policy-modal:not([hidden])').forEach(m => { m.setAttribute('hidden', ''); closed = true; });
+    if (closed) {
+      document.body.style.overflow = '';
+      if (lastTrigger) lastTrigger.focus();
+    }
+  }
+
+  qsa('[data-modal-open]').forEach(btn =>
+    btn.addEventListener('click', () => openModal(btn.dataset.modalOpen, btn)));
+  qsa('.policy-modal').forEach(m => {
+    m.addEventListener('click', e => {
+      if (e.target === m || e.target.closest('[data-modal-close]')) closeModals();
+    });
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
 }
 
 /* ──────────────────────────────────────────

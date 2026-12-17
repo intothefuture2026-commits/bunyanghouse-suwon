@@ -2240,3 +2240,63 @@ a.qf-contact:hover .qf-contact-phone { color: var(--primary); }
   font-weight: var(--fw-semibold);
   color: var(--color-title);
 }
+
+/* ══════════════════════════════════════════
+   비공식 사이트 안내 바
+══════════════════════════════════════════ */
+.site-notice-bar {
+  background: #0b1424;
+  color: rgba(255,255,255,0.82);
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+  padding: 8px 16px;
+  word-break: keep-all;
+}
+.hero-note { display: block; margin-top: 8px; font-size: 13px; opacity: 0.8; line-height: 1.5; }
+
+/* 푸터 운영 정보 */
+.footer-disclaimer--lead { color: rgba(255,255,255,0.62); margin-bottom: 16px; word-break: keep-all; }
+.footer-biz-list { list-style: none; margin: 0 auto 14px; max-width: 680px; font-size: var(--fs-sub); line-height: 1.8; color: rgba(255,255,255,0.55); }
+.footer-biz-list a { color: rgba(255,255,255,0.75); text-decoration: underline; text-underline-offset: 2px; }
+.footer-biz-list .fb-k { color: rgba(255,255,255,0.4); margin-right: 4px; }
+.footer-biz-list .fb-sep { margin: 0 6px; opacity: 0.4; }
+.footer-link-btn {
+  background: none; border: 0; padding: 0; font: inherit;
+  color: rgba(255,255,255,0.65); text-decoration: underline; text-underline-offset: 2px;
+}
+.footer-link-btn:hover { color: var(--white); }
+.footer-links-sep { margin: 0 10px; opacity: 0.35; }
+
+/* 개인정보처리방침 / 이용약관 모달 */
+.policy-modal {
+  position: fixed; inset: 0; z-index: 9500;
+  background: rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+}
+.policy-modal[hidden] { display: none; }
+.policy-modal-box {
+  position: relative; background: var(--white); color: var(--color-body);
+  width: 100%; max-width: 640px; max-height: 85vh;
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.policy-modal-title {
+  font-size: 20px; font-weight: var(--fw-bold); color: var(--color-dark);
+  padding: 22px 56px 14px 24px; border-bottom: 1px solid var(--gray-200);
+}
+.policy-modal-close {
+  position: absolute; top: 14px; right: 14px; width: 36px; height: 36px;
+  border: 0; border-radius: 50%; background: var(--gray-100); color: var(--gray-800); font-size: 16px;
+}
+.policy-modal-body { padding: 16px 24px 24px; overflow-y: auto; font-size: 14px; line-height: 1.7; }
+.policy-modal-body h3 { font-size: 15px; font-weight: var(--fw-bold); color: var(--color-dark); margin: 16px 0 4px; }
+.policy-modal-body a { color: var(--primary); text-decoration: underline; }
+.policy-modal-body .policy-date { margin-top: 18px; color: var(--color-sub); font-size: 13px; }
+
+@media (max-width: 640px) {
+  .site-notice-bar { font-size: 12px; padding: 7px 12px; }
+  .policy-modal-box { max-height: 90vh; }
+  .policy-modal-title { font-size: 18px; }
+}
