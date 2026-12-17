@@ -293,7 +293,7 @@ const CONFIG = {
      - 현재 이미지(images/popup/popup01~03.png)는 이전 매물 것이라 비활성
   ───────────────────────────── */
   popup: {
-    enabled: true,
+    enabled: false,
     image:   "images/popup/popup.png",
     link:    "#quickForm",   // 팝업 클릭 시 이동 (비우면 링크 없음)
   },
